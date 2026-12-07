@@ -346,22 +346,22 @@ footer a:hover{color:var(--ink)}
         </div>
       </div>
 
-      <div class="pipe fade-in" style="animation-delay:.3s" aria-label="Animated illustration of a RAG pipeline answering a question">
-        <div class="pipe-head"><span>Featured project: DSA Notes Assistant (RAG)</span><span></span></div>
+      <div class="pipe fade-in" style="animation-delay:.3s" aria-label="Animated illustration of Insurithm AI checking a health-insurance claim against the policy">
+        <div class="pipe-head"><span>Featured project: Insurithm AI (agentic RAG)</span><span></span></div>
         <div class="q" id="q" aria-live="off"></div>
         <ol class="stages" id="stages">
-          <li><span class="dot"><svg><use href="#i-vec"/></svg></span><span class="lbl">Embed the question<small>all-MiniLM-L6-v2</small></span></li>
-          <li><span class="dot"><svg><use href="#i-search"/></svg></span><span class="lbl">Search my notes<small>ChromaDB vector search</small></span></li>
-          <li><span class="dot"><svg><use href="#i-db"/></svg></span><span class="lbl">Pick the relevant chunks<small>top matches as context</small></span></li>
-          <li><span class="dot"><svg><use href="#i-spark"/></svg></span><span class="lbl">Generate a grounded answer<small>LLaMA 3.3 70B via Groq</small></span></li>
+          <li><span class="dot"><svg><use href="#i-db"/></svg></span><span class="lbl">Read the rejection letter<small>dates, amounts, clause numbers</small></span></li>
+          <li><span class="dot"><svg><use href="#i-search"/></svg></span><span class="lbl">Search the policy<small>MCP policy-library server</small></span></li>
+          <li><span class="dot"><svg><use href="#i-spark"/></svg></span><span class="lbl">Draft the appeal<small>every point quotes a clause</small></span></li>
+          <li><span class="dot"><svg><use href="#i-award"/></svg></span><span class="lbl">Check every quote<small>unsupported points are dropped</small></span></li>
         </ol>
-        <div class="ans" id="ans"><small>Answer</small><span id="ans-t"></span></div>
+        <div class="ans" id="ans"><small>Draft, waiting for your approval</small><span id="ans-t"></span></div>
       </div>
     </div>
     <div class="wrap">
       <div class="hl-strip fade-in" style="animation-delay:.55s">
         <div><b>ML internship</b><span>SaiKet Systems, Aug – Sep 2026</span></div>
-        <div><b>7 projects</b><span>Agentic AI, RAG and machine learning</span></div>
+        <div><b>10 projects</b><span>Agentic AI, RAG, machine learning and Java</span></div>
         <div><b>ML certifications</b><span>DeepLearning.AI &amp; Stanford, AWS course</span></div>
         <div><b>International exchange</b><span>Telkom University, Indonesia</span></div>
       </div>
@@ -434,7 +434,7 @@ footer a:hover{color:var(--ink)}
             <h3>Insurithm AI</h3>
             <p class="desc">An agent that helps fight rejected or delayed health-insurance claims. It reads the rejection letter and the policy, drafts an appeal that cites exact clauses, and stops for a person to approve it.</p>
             <p class="prob"><strong>Problem:</strong> appeals fail when they are not tied to the policy wording. Every point in the draft carries a quote from a passage the agent actually retrieved, and a checker drops anything that does not.</p>
-            <div class="metrics"><div><b>15 / 16</b><span>Policy passages found (baseline: 10)</span></div><div><b>176</b><span>Automated tests</span></div><div><b>0</b><span>Unsupported claims shipped</span></div></div>
+            <div class="metrics"><div><b>15 / 16</b><span>Policy passages found (baseline: 10)</span></div><div><b>257</b><span>Automated tests</span></div><div><b>0</b><span>Unsupported claims shipped</span></div></div>
             <ul class="tags"><li>Python</li><li>LangGraph</li><li>MCP</li><li>FastAPI</li><li>Gemini</li><li>SQLite</li></ul>
             <div class="detail" id="d-ins"><div><div class="detail-inner">
               <h4>Key features</h4>
@@ -443,7 +443,8 @@ footer a:hover{color:var(--ink)}
                 <li>Two real MCP servers (policy search and claim tracking) running as separate processes, with schema validation and access control</li>
                 <li>Citation checker: a point passes only if the cited passage was retrieved, the quote matches word for word, and at least one citation is to the policy itself</li>
                 <li>Compared with a one-shot RAG baseline on 15 synthetic cases: 15 of 16 needed passages found against 10, the same across two runs. Answer accuracy was not clearly better, and the README says so.</li>
-                <li>The comparison exposed two bugs (a cap on evidence in the draft prompt, and citations that rested only on the letter). Both fixed with tests. 176 tests run on Linux and Windows in GitHub Actions.</li>
+                <li>The comparison exposed two bugs (a cap on evidence in the draft prompt, and citations that rested only on the letter). Both fixed with tests. 257 tests run on Linux and Windows in GitHub Actions.</li>
+                <li>Red-team suite: prompt-injection attacks played through the real workflow with a model that is completely fooled. All 13 attacks that must be blocked are blocked.</li>
               </ul>
             </div></div></div>
             <div class="pj-actions">
@@ -463,6 +464,45 @@ footer a:hover{color:var(--ink)}
             <div class="fv-row"><div class="fv-node">Human approval</div></div>
             <div class="fv-arrow"></div>
             <div class="fv-row"><div class="fv-node">Appeal letter</div></div>
+          </div>
+        </article>
+
+        <article class="pj feature reveal">
+          <div style="display:flex;flex-direction:column">
+            <div class="pj-kind"><span class="kind">AI agents</span><span class="kind">Evaluation</span><span class="kind plain">Hackathon</span></div>
+            <h3>TaskForge</h3>
+            <p class="desc">A pipeline that reads a real repository and produces verified coding tasks for evaluating AI coding agents. Built for the Innodata AI Hackathon (Track 1, Coding Task Factory) on pallets/click.</p>
+            <p class="prob"><strong>Problem:</strong> generating tasks with a model is easy. Trusting them is hard. Every task has to prove its tests fail without the feature, pass with it, catch deliberate cheats, and describe the feature clearly enough for someone else to build it.</p>
+            <div class="metrics"><div><b>3 / 3</b><span>Planted cheats caught after hardening</span></div><div><b>11 / 12</b><span>Mutants killed</span></div><div><b>PASS</b><span>Harbor run in Docker, in CI</span></div></div>
+            <ul class="tags"><li>Python</li><li>Gemini</li><li>Docker</li><li>Harbor</li><li>GitHub Actions</li></ul>
+            <div class="detail" id="d-tf"><div><div class="detail-inner">
+              <h4>Key features</h4>
+              <ul class="feat">
+                <li>Novelty gate: every proposed feature is searched in the repo and its full git history, so it can't already exist</li>
+                <li>Builder writes the requirement, a reference solution and hidden tests written from the spec only</li>
+                <li>A fixer repairs a broken solution or test, and a breaker writes cheating implementations. Any cheat that passes makes the tests harder.</li>
+                <li>Blind solvers attempt each task from the spec alone, and a judge writes any spec gap back into the spec</li>
+                <li>Final check in Harbor on Docker: the empty solution scores 0.0 once, the reference scores 1.0 three times</li>
+                <li>Model calls fall back across Gemini, OpenRouter, Groq or a local Ollama model when one is busy or out of quota</li>
+              </ul>
+            </div></div></div>
+            <div class="pj-actions">
+              <button class="more" aria-expanded="false" aria-controls="d-tf">View project<svg><use href="#i-chev"/></svg></button>
+              <a class="more solid" href="https://github.com/lakshay57112/taskforge" target="_blank" rel="noopener"><svg><use href="#i-gh"/></svg>GitHub repository</a>
+            </div>
+          </div>
+          <div class="flow-v" aria-label="TaskForge pipeline">
+            <div class="fv-row"><div class="fv-node">Real repository<small>pinned commit</small></div></div>
+            <div class="fv-arrow"></div>
+            <div class="fv-row"><div class="fv-node">Codebase map<small>AST</small></div><div class="fv-node">Proposer<small>novelty gate</small></div></div>
+            <div class="fv-arrow"></div>
+            <div class="fv-row"><div class="fv-node hl">Builder<small>spec, solution, hidden tests</small></div></div>
+            <div class="fv-arrow"></div>
+            <div class="fv-row"><div class="fv-node">Fixer</div><div class="fv-node">Breaker<small>+ mutation</small></div><div class="fv-node">Blind solvers</div></div>
+            <div class="fv-arrow"></div>
+            <div class="fv-row"><div class="fv-node">Harbor in Docker<small>0.0 without, 1.0 with</small></div></div>
+            <div class="fv-arrow"></div>
+            <div class="fv-row"><div class="fv-node">Task package + scorecard</div></div>
           </div>
         </article>
 
@@ -501,6 +541,28 @@ footer a:hover{color:var(--ink)}
         </article>
 
         <article class="pj reveal">
+          <div class="pj-kind"><span class="kind">Generative AI</span><span class="kind plain">Web app</span></div>
+          <h3>SmogSafe</h3>
+          <p class="desc">A GenAI assistant that helps Indian families get through winter smog. It reads the live air for any Indian city, plans the day around the cleanest hours and gives advice for each person at home.</p>
+          <p class="prob"><strong>Problem:</strong> most apps show an AQI number. SmogSafe says what to do today, and every impact number is worked out in code, not guessed by the LLM, with the formula shown.</p>
+          <ul class="tags"><li>FastAPI</li><li>Gemini</li><li>Google Search grounding</li><li>JavaScript</li></ul>
+          <div class="detail" id="d-smog"><div><div class="detail-inner">
+            <h4>Key features</h4>
+            <ul class="feat">
+              <li>Indian AQI (CPCB method), a 24-hour PM2.5 forecast and the cleanest and smoggiest 2-hour windows</li>
+              <li>Family profiles: a risk level for each person, worked out in code</li>
+              <li>What-if chat grounded with Google Search, with numbered sources</li>
+              <li>Daily plan in English, Hindi or Hinglish</li>
+              <li>Python and JavaScript tests run in CI on every push</li>
+            </ul>
+          </div></div></div>
+          <div class="pj-actions">
+            <button class="more" aria-expanded="false" aria-controls="d-smog">View project<svg><use href="#i-chev"/></svg></button>
+            <a class="more solid" href="https://github.com/lakshay57112/smogsafe" target="_blank" rel="noopener"><svg><use href="#i-gh"/></svg>GitHub repository</a>
+          </div>
+        </article>
+
+        <article class="pj reveal">
           <div class="pj-kind"><span class="kind">Generative AI</span><span class="kind plain">Hackathon</span></div>
           <h3>GigSaathi</h3>
           <p class="desc">A companion app for gig workers, built with the Gemini API and deployed on Render for PromptWars Chandigarh (Hack2skill, 17 October 2026).</p>
@@ -509,6 +571,17 @@ footer a:hover{color:var(--ink)}
           <div class="pj-actions">
             <a class="more solid" href="https://github.com/lakshay57112/gigsaathi" target="_blank" rel="noopener"><svg><use href="#i-gh"/></svg>GitHub repository</a>
             <a class="more" href="https://gigsaathi-dkku.onrender.com/" target="_blank" rel="noopener">Live demo<svg><use href="#i-ext"/></svg></a>
+          </div>
+        </article>
+
+        <article class="pj reveal">
+          <div class="pj-kind"><span class="kind">Java</span><span class="kind plain">Backend</span></div>
+          <h3>Incident Helper</h3>
+          <p class="desc">A Spring Boot REST API in Java 21 for tracking production incidents, with unit and integration tests.</p>
+          <p class="prob"><strong>Next:</strong> it is the base for an AI on-call assistant I'm building step by step: chat over incidents, runbook search with RAG, an MCP server and a multi-agent triage crew.</p>
+          <ul class="tags"><li>Java 21</li><li>Spring Boot</li><li>PostgreSQL</li><li>Testcontainers</li></ul>
+          <div class="pj-actions">
+            <a class="more solid" href="https://github.com/lakshay57112/incident-helper" target="_blank" rel="noopener"><svg><use href="#i-gh"/></svg>GitHub repository</a>
           </div>
         </article>
 
@@ -528,14 +601,13 @@ footer a:hover{color:var(--ink)}
               <li>Resolved Python 3.12, C++ build tool and httpx/Groq SDK conflicts for a stable build</li>
             </ul>
           </div></div></div>
-          <div class="pj-actions"><button class="more" aria-expanded="false" aria-controls="d-dsa">View project<svg><use href="#i-chev"/></svg></button></div>
+          <div class="pj-actions"><button class="more" aria-expanded="false" aria-controls="d-dsa">View project<svg><use href="#i-chev"/></svg></button><a class="more solid" href="https://github.com/lakshay57112/DSA-NOTES-ASSISTANT" target="_blank" rel="noopener"><svg><use href="#i-gh"/></svg>GitHub repository</a></div>
         </article>
 
         <article class="pj reveal">
           <div class="pj-kind"><span class="kind">Machine learning</span><span class="kind plain">Classification</span></div>
           <h3>Credit Card Fraud Detection</h3>
           <p class="desc">A Random Forest classifier that flags fraudulent transactions, served through a Streamlit app.</p>
-          <div class="metrics"><div><b>94.3%</b><span>Recall</span></div><div><b>97.1%</b><span>F1 score</span></div><div><b>99.9%</b><span>ROC-AUC</span></div></div>
           <ul class="tags"><li>Python</li><li>scikit-learn</li><li>SMOTE</li><li>GridSearchCV</li><li>Streamlit</li></ul>
           <div class="detail" id="d-fraud"><div><div class="detail-inner">
             <h4>How it works</h4>
@@ -561,7 +633,7 @@ footer a:hover{color:var(--ink)}
             <h4>How it works</h4>
             <div class="flow"><span>Resume</span><i>›</i><span>Flask</span><i>›</i><span class="hl">Groq LLM</span><i>›</i><span>Structured feedback</span><i>›</i><span>TiDB Cloud</span></div>
           </div></div></div>
-          <div class="pj-actions"><button class="more" aria-expanded="false" aria-controls="d-ra">View project<svg><use href="#i-chev"/></svg></button></div>
+          <div class="pj-actions"><button class="more" aria-expanded="false" aria-controls="d-ra">View project<svg><use href="#i-chev"/></svg></button><a class="more solid" href="https://github.com/lakshay57112/AI_RESUME_ANALYZER" target="_blank" rel="noopener"><svg><use href="#i-gh"/></svg>GitHub repository</a></div>
         </article>
 
         <article class="pj reveal">
@@ -578,7 +650,7 @@ footer a:hover{color:var(--ink)}
               <li>Interactive spending charts with Chart.js</li>
             </ul>
           </div></div></div>
-          <div class="pj-actions"><button class="more" aria-expanded="false" aria-controls="d-bp">View project<svg><use href="#i-chev"/></svg></button></div>
+          <div class="pj-actions"><button class="more" aria-expanded="false" aria-controls="d-bp">View project<svg><use href="#i-chev"/></svg></button><a class="more solid" href="https://github.com/lakshay57112/STUDENT_BUDGET_PLANNER" target="_blank" rel="noopener"><svg><use href="#i-gh"/></svg>GitHub repository</a></div>
         </article>
 
       </div>
@@ -746,9 +818,9 @@ footer a:hover{color:var(--ink)}
   var qEl=document.getElementById('q'), ansEl=document.getElementById('ans'), ansT=document.getElementById('ans-t');
   var stages=[].slice.call(document.querySelectorAll('#stages li'));
   var runs=[
-    {q:'What is the time complexity of building a heap?', a:'Building a heap bottom-up with heapify runs in O(n), faster than n separate inserts at O(n log n).'},
-    {q:'When should I use BFS instead of DFS?', a:'Use BFS to find the shortest path in an unweighted graph, since it explores nodes level by level.'},
-    {q:'Why is binary search O(log n)?', a:'Each comparison halves the remaining search space, so it takes about log₂ n steps.'}
+    {q:'Why was my claim cut, and can I appeal?', a:'The clause 4.2 deduction applies only if the room was above the clause 4.1 limit. Evidence: page 4, clause 4.2.'},
+    {q:'They rejected my claim as pre-existing. Is that right?', a:'Clause 3.2 pays for pre-existing diseases only after 36 months of continuous cover. Check your start date. Evidence: page 3, clause 3.2.'},
+    {q:'Does my policy cover experimental treatment?', a:'Insufficient evidence. No passage in the policy supports this, so no appeal is drafted.'}
   ];
   function finalState(){ qEl.textContent=runs[0].q; stages.forEach(function(s){s.className='done'}); ansEl.classList.add('show'); ansT.textContent=runs[0].a; }
   if(reduce){ finalState(); return; }
